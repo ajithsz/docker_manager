@@ -1,0 +1,9 @@
+FROM nginx:alpine
+WORKDIR /usr/share/nginx/html
+
+RUN rm -rf ./*
+ARG DIST_DIR=dist_output
+COPY ${DIST_DIR}/ ./
+
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

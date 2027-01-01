@@ -1,0 +1,11 @@
+FROM python:3.13-slim
+WORKDIR /app
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+COPY . .
+RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi
+
+ARG ENTRY_SCRIPT=src/app/main.py
+ENV ENTRY_SCRIPT=${ENTRY_SCRIPT}
+CMD ["sh", "-c", "exec python \"$ENTRY_SCRIPT\""]
